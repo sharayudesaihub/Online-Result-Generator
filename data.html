@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marks Entry</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+        h2{
+            font-family: Comic Sans MS;
+        }
+
+        .department {
+            margin: 20px;
+            padding: 10px;
+            border: 1px solid #cccc;
+            background-color: #90EE90;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table, th, td {
+            border: 1px solid #000;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #007bff;
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>--- Enter Student Data for Departments ---</h1>
+
+    <!-- Department 1 - Computer Science and Engineering -->
+    <div class="department">
+        <h2>Computer Science and Engineering</h2>
+        <form id="department1_form" action="submit_data.php" method="POST" onsubmit="handleFormSubmit(event, 'department1')">
+            <table>
+                <thead>
+                    <tr>
+                        <th>PRN</th>
+                        <th>Name</th>
+                        <th>Operating System (CIE1, CIE2, Termwork, Termend)</th>
+                        <th>Machine Learning (CIE1, CIE2, Termwork, Termend)</th>
+                        <th>Database (CIE1, CIE2, Termwork, Termend)</th>
+                        <th>Software Engineering (CIE1, CIE2, Termwork, Termend)</th>
+                        <th>Data Structures (CIE1, CIE2, Termwork, Termend)</th>
+                    </tr>
+                </thead>
+                <tbody id="department1_tbody">
+                    <!-- Student data rows will be added here -->
+                </tbody>
+            </table>
+            <button type="button" onclick="addStudent('department1')">Add Student</button>
+            <button type="submit">Submit Data</button>
+            <button type="button" onclick="exportToExcel('department1')">Export to Excel</button>
+           <button type="button" onclick="removeSelectedStudents('department1')">Remove Selected Students</button>
+        </form>
+    </div>
+
+    <!-- Department 2 - Electrical Engineering -->
+    <div class="department">
+        <h2>Electrical Engineering</h2>
+        <form id="department2_form" action="submit_data.php" method="POST" onsubmit="handleFormSubmit(event, 'department2')">
+            <table>
+                <thead>
+                    <tr>
+                        <th>PRN</th>
+                        <th>Name</th>
+                        <th>Analog (CIE1, CIE2, Termwork, Termend)</th>
+                        <th>Mathematics 1 (CIE1, CIE2, Termwork, Termend)</th>
+                        <th>Environmental Studies (CIE1, CIE2, Termwork, Termend)</th>
+                        <th>Basic Electrical Engineering (CIE1, CIE2, Termwork, Termend)</th>
+                        <th>Digital Signals (CIE1, CIE2, Termwork, Termend)</th>
+                    </tr>
+                </thead>
+                <tbody id="department2_tbody">
+                    <!-- Student data rows will be added here -->
+                </tbody>
+            </table>
+            <button type="button" onclick="addStudent('department2')">Add Student</button>
+            <button type="submit">Submit Data</button>
+            <button type="button" onclick="exportToExcel('department2')">Export to Excel</button>
+           <button type="button" onclick="removeSelectedStudents('department2')">Remove Selected Students</button>
+        </form>
+    </div>
+
+    <!-- Department 3 - Data Science and Engineering -->
+    <div class="department">
+        <h2>Data Science and Engineering</h2>
+        <form id="department3_form" action="submit_data.php" method="POST" onsubmit="handleFormSubmit(event, 'department3')">
+            <table>
+                <thead>
+                    <tr>
+                        <th>PRN</th>
+                        <th>Name</th>
+                        <th>Discrete Mathematics (CIE1, CIE2, Termwork, Termend)</th>
+                        <th>Data Analysis (CIE1, CIE2, Termwork, Termend)</th>
+                        <th>Software Engineering (CIE1, CIE2, Termwork, Termend)</th>
+                        <th>Cyber Security (CIE1, CIE2, Termwork, Termend)</th>
+                        <th>Internet of Things (CIE1, CIE2, Termwork, Termend)</th>
+                    </tr>
+                </thead>
+                <tbody id="department3_tbody">
+                    <!-- Student data rows will be added here -->
+                </tbody>
+            </table>
+            <button type="button" onclick="addStudent('department3')">Add Student</button>
+            <button type="submit">Submit Data</button>
+            <button type="button" onclick="exportToExcel('department3')">Export to Excel</button>
+           <button type="button" onclick="removeSelectedStudents('department3')">Remove Selected Students</button>
+        </form>
+    </div>
+
+    <!-- Department 4 - Civil Engineering -->
+    <div class="department">
+        <h2>Civil Engineering</h2>
+        <form id="department4_form" action="submit_data.php" method="POST" onsubmit="handleFormSubmit(event, 'department4')">
+            <table>
+                <thead>
+                    <tr>
+                        <th>PRN</th>
+                        <th>Name</th>
+                        <th>Architecture (CIE1, CIE2, Termwork, Termend)</th>
+                        <th>Measurements (CIE1, CIE2, Termwork, Termend)</th>
+                        <th>Civilization (CIE1, CIE2, Termwork, Termend)</th>
+                        <th>Civil Services (CIE1, CIE2, Termwork, Termend)</th>
+                        <th>Mathematics 3 (CIE1, CIE2, Termwork, Termend)</th>
+                    </tr>
+                </thead>
+                <tbody id="department4_tbody">
+                    <!-- Student data rows will be added here -->
+                </tbody>
+            </table>
+            <button type="button" onclick="addStudent('department4')">Add Student</button>
+            <button type="submit">Submit Data</button>
+            <button type="button" onclick="exportToExcel('department4')">Export to Excel</button>
+           <button type="button" onclick="removeSelectedStudents('department4')">Remove Selected Students</button>
+        </form>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Function to add a new student entry
+        function addStudent(departmentId) {
+    const tbody = document.getElementById(departmentId + '_tbody');
+    const row = document.createElement('tr');
+    
+    // Define common subject names for every department
+    const subjectNames = [
+        'operating_system', 'machine_learning', 'database', 
+        'software_engineering', 'data_structures', 'analog', 
+        'mathematics_1', 'environmental_studies', 
+        'basic_electrical_engineering', 'digital_signals', 
+        'discrete_mathematics', 'data_analysis','software_engineering', 
+        'cyber_security', 'internet_of_things', 
+        'architecture', 'measurements', 
+        'civilization', 'civil_services', 'mathematics_3'
+    ];
+
+    // Add PRN and Name fields (columns 1 and 2)
+    const prnCell = document.createElement('td');
+   prnCell.innerHTML = '<input type="text" name="prn[]" placeholder="Enter PRN" required />';
+    row.appendChild(prnCell);
+
+    const nameCell = document.createElement('td');
+    nameCell.innerHTML = '<input type="text" name="name[]" placeholder="Enter Name" required />';
+    row.appendChild(nameCell);
+
+    // Add subject fields (CIE1, CIE2, Termwork, Termend) for each subject
+    subjectNames.forEach(subject => {
+        const subjectCell = document.createElement('td');
+        subjectCell.innerHTML = `
+    <input type="number" name="${subject}_cie1[]" placeholder="CIE1" />
+    <input type="number" name="${subject}_cie2[]" placeholder="CIE2" />
+    <input type="number" name="${subject}_termwork[]" placeholder="Termwork" />
+    <input type="number" name="${subject}_termend[]" placeholder="Termend" />`;
+
+        row.appendChild(subjectCell);
+    });
+
+    // Append the new row to the table body
+    tbody.appendChild(row);
+}
+
+
+
+        // Handle form submission via AJAX
+     function handleFormSubmit(event, departmentId) {
+    event.preventDefault(); // Prevent the form from submitting the default way
+
+    const form = document.getElementById(departmentId + '_form');
+    
+    if (!form) {
+        console.error(`Form with ID ${departmentId}_form not found!`);
+        alert('Form not found!');
+        return;
+    }
+
+    const formData = new FormData(form);
+    
+    // Optional: Debugging - Check the formData to see if it's getting populated correctly
+   for (let pair of formData.entries()) {
+    console.log(pair[0] + ': ' + pair[1]); // Debug to ensure all data is captured
+}
+
+    // Send form data via AJAX
+    fetch('submit_data.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.text()) // The server response (you can also use .json() depending on response format)
+    .then(data => {
+        console.log('Server Response:', data);
+        alert('Data Submitted Successfully!');
+        // Optionally, you can update the table with the new data here or refresh
+    })
+    .catch(error => {
+        console.error('Error during submission:', error);
+        alert('Error submitting data!');
+    });
+}
+
+
+        // Function to export data to Excel (CSV format)
+    function exportToExcel(departmentId) {
+    const tbody = document.getElementById(departmentId + '_tbody');
+    const rows = tbody.rows;
+    let excelData = [];
+
+    // Define headers for each department
+    const departmentHeaders = {
+        "department1": [
+            "Operating System", 
+            "Machine Learning", 
+            "Database", 
+            "Software Engineering", 
+            "Data Structures"
+        ],
+        "department2": [
+            "Analog", 
+            "Mathematics 1", 
+            "Environmental Studies", 
+            "Basic Electrical Engineering", 
+            "Digital Signals"
+        ],
+        "department3": [
+            "Discrete Mathematics", 
+            "Data Analysis", 
+            "Software Engineering", 
+            "Cyber Security", 
+            "Internet of Things"
+        ],
+        "department4": [
+            "Architecture", 
+            "Measurements", 
+            "Civilization", 
+            "Civil Services", 
+            "Mathematics 3"
+        ]
+    };
+
+    const subjects = departmentHeaders[departmentId];
+    let headers = ["PRN", "Name"];
+
+    // Add subject headers with CIE1, CIE2, Termwork, Termend for each subject
+    subjects.forEach(subject => {
+        headers.push(subject + " (CIE1)");
+        headers.push(subject + " (CIE2)");
+        headers.push(subject + " (Termwork)");
+        headers.push(subject + " (Termend)");
+    });
+
+    excelData.push(headers);
+
+    // Extract student data for the respective department
+    for (let i = 0; i < rows.length; i++) {
+        let rowData = [];
+        let cells = rows[i].cells;
+
+        // Extract PRN and Name (Check for input elements or fallback to text content)
+        const prnInput = cells[0].querySelector('input');
+        const nameInput = cells[1].querySelector('input');
+
+        // Handle case where PRN and Name are not inside inputs, but maybe in text or other elements
+        const prnValue = prnInput ? prnInput.value : cells[0].textContent.trim();
+        const nameValue = nameInput ? nameInput.value : cells[1].textContent.trim();
+
+        // Log if PRN and Name are missing (useful for debugging)
+        if (!prnValue || !nameValue) {
+            console.error(`Row ${i + 1}: Missing PRN or Name! PRN: ${prnValue}, Name: ${nameValue}`);
+        }
+
+        rowData.push(prnValue || ""); // Fallback to empty string if missing
+        rowData.push(nameValue || ""); // Fallback to empty string if missing
+
+        // Extract data for each subject (make sure to check for input elements)
+        for (let j = 2; j < cells.length; j++) {
+            let inputs = cells[j].querySelectorAll('input'); // Use querySelectorAll for all inputs in the cell
+            inputs.forEach(input => {
+                rowData.push(input.value || ""); // Add default empty value if no value exists
+            });
+        }
+
+        excelData.push(rowData);
+    }
+
+    // Convert data to CSV format
+    let csvContent = "data:text/csv;charset=utf-8," 
+        + excelData.map(e => e.join(",")).join("\n");
+
+    let encodedUri = encodeURI(csvContent);
+    let link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", departmentId + "_data.csv");
+    link.click();
+}
+
+
+
+
+        // Function to populate data for a department
+      function loadData(departmentId) {
+    // Sample AJAX request to get data from the server
+    fetch(`fetch_result.php?department=${departmentId}`)
+        .then(response => response.json())
+        .then(data => {
+            // Log the data to ensure it's being fetched correctly
+            console.log("Fetched data for", departmentId, data);
+
+            // Check if the data is an array and contains students
+            if (!Array.isArray(data) || data.length === 0) {
+                console.error(`No data found for department: ${departmentId}`);
+                return;
+            }
+
+            const tbody = document.getElementById(departmentId + '_tbody');
+            if (!tbody) {
+                console.error(`tbody with id ${departmentId + '_tbody'} not found!`);
+                return;
+            }
+
+            data.forEach(student => {
+                const row = document.createElement('tr');
+
+                // Check if the student object has the expected fields (prn, name, and subject fields)
+                if (!student.prn || !student.name) {
+                    console.warn(`Missing PRN or Name for student:`, student);
+                    return;
+                }
+
+                let rowHtml = `
+                    <td>${student.prn}</td>
+                    <td>${student.name}</td>
+                `;
+
+                // Define subject names for each department
+                const subjects = {
+                    "department1": [
+                        "operating_system", 
+                        "machine_learning", 
+                        "database", 
+                        "software_engineering", 
+                        "data_structures"
+                    ],
+                    "department2": [
+                        "analog", 
+                        "mathematics_1", 
+                        "environmental_studies", 
+                        "basic_electrical_engineering", 
+                        "digital_signals"
+                    ], 
+                    
+                    "department3": [
+                        "discrete_mathematics", 
+                        "data_analysis", 
+                        "software_engineering", 
+                        "cyber_security", 
+                        "internet_of_things"
+                    ],
+                    "department4": [
+                        "architecture", 
+                        "measurements", 
+                        "civilization", 
+                        "civil_services", 
+                        "mathematics_3"
+                    ]
+                };
+
+                const departmentSubjects = subjects[departmentId];
+
+                departmentSubjects.forEach(subject => {
+                    // Ensure the student object has the necessary fields for each subject
+                    const cie1 = student[subject + '_cie1'] || "";
+                    const cie2 = student[subject + '_cie2'] || "";
+                    const termwork = student[subject + '_termwork'] || "";
+                    const termend = student[subject + '_termend'] || "";
+
+                    rowHtml += `
+                        <td>
+                            <input type="number" name="${subject}_cie1[]" value="${cie1}" placeholder="CIE1" />
+                            <input type="number" name="${subject}_cie2[]" value="${cie2}" placeholder="CIE2" />
+                            <input type="number" name="${subject}_termwork[]" value="${termwork}" placeholder="Termwork" />
+                            <input type="number" name="${subject}_termend[]" value="${termend}" placeholder="Termend" />
+                        </td>
+                    `;
+                });
+
+                row.innerHTML = rowHtml;
+                tbody.appendChild(row);
+            });
+        })
+        .catch(error => {
+            console.error('Error loading data:', error);
+        });
+}
+
+// Load data for departments on page load
+window.onload = function() {
+    loadData('department1');
+    loadData('department2');
+    loadData('department3');
+    loadData('department4');
+}
+ </script>
+</body>
+</html>
